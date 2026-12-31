@@ -1,0 +1,38 @@
+name: Build and Publish
+
+on:
+  push:
+    branches: [ 0.0.0 ]
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+env:
+  DOTNET_NOLOGO: true
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    name: Build and publish NuGet package
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Install .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 9.0.x
+      - name: Build
+        run: dotnet build LibGit2Sharp/LibGit2Sharp.csproj --configuration Release
+      - name: NuGet login
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: Zeroing
+      - name: Push package to NuGet.org
+        run: dotnet nuget push "artifacts/package/**/*.nupkg" --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --source https://api.nuget.org/v3/index.json --skip-duplicate
