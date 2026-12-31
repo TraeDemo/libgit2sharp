@@ -4,7 +4,7 @@
     <TargetFrameworks>net472;net8.0</TargetFrameworks>
     <LangVersion>12.0</LangVersion>
     <PackageId>Byo.Git.Sharp</PackageId>
-    <Version>0.32.0.1</Version>
+    <Version>0.32.0.2</Version>
     <AssemblyVersion>0.32.0.0</AssemblyVersion>
     <GenerateDocumentationFile>true</GenerateDocumentationFile>
     <Description>LibGit2Sharp brings all the might and speed of libgit2, a native Git implementation, to the managed world of .NET</Description>
