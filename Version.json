@@ -1,0 +1,15 @@
+﻿{
+  "VersionNow": "0.0.0.1",
+  "VersionBase": null,
+  "Customer": null,
+  "OrderNumber": null,
+  "VersionList": [
+    {
+      "Label": "LibGit2Sharp.Tests",
+      "Title": null,
+      "Time": null,
+      "Value": "0.0.0.1"
+    }
+  ],
+  "KeyWords": []
+}
